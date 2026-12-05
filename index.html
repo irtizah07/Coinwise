@@ -18,6 +18,28 @@
     .privacy{background:var(--green);color:#fff;border-radius:28px;padding:38px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}.privacy p{color:#d6eee1;margin:8px 0 0}.privacy .btn{background:#fff;color:var(--green);white-space:nowrap}.footer{padding:35px 0;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer a{margin-left:16px}
     @media(max-width:760px){.navlinks{gap:12px;font-size:.82rem}.hero{grid-template-columns:1fr;padding:38px 0 52px;gap:28px}.grid{grid-template-columns:1fr 1fr}.privacy{grid-template-columns:1fr}.privacy .btn{justify-self:start}}
     @media(max-width:520px){.wrap{width:min(100% - 28px,1120px)}.navlinks a:nth-child(2){display:none}.grid,.gallery{grid-template-columns:1fr}.hero h1{font-size:3.25rem}.privacy{padding:26px}.footer{display:block}.footer a{margin:0 14px 0 0}}
+
+    /* Scroll-controlled product film */
+    .film{position:relative;height:320vh;background:#062f25;color:#f3fff8;margin-top:20px}
+    .film-stage{position:sticky;top:0;height:100vh;min-height:620px;overflow:hidden;display:grid;align-items:center}
+    .film-bg{position:absolute;inset:0;background:radial-gradient(circle at 75% 45%,#126b49 0,#073d2e 36%,#04271f 78%);opacity:.98}
+    .film-inner{position:relative;z-index:1;width:min(1120px,calc(100% - 40px));margin:auto;display:grid;grid-template-columns:.85fr 1.15fr;gap:7vw;align-items:center}
+    .film-copy{min-height:310px;display:flex;flex-direction:column;justify-content:center}
+    .film-kicker{color:#8ff0bd;font-size:.78rem;font-weight:850;letter-spacing:.18em;text-transform:uppercase}
+    .film-copy h2{font-size:clamp(2.5rem,5.2vw,5rem);line-height:.98;letter-spacing:-.065em;margin:18px 0}
+    .film-copy p{font-size:1.08rem;color:#c0dfd0;max-width:430px}
+    .film-count{color:#83d9ad;font-size:.82rem;letter-spacing:.14em;margin-top:25px}
+    .film-visual{position:relative;min-height:460px;display:grid;place-items:center;perspective:1200px}
+    .film-device{width:min(100%,610px);padding:15px;background:linear-gradient(145deg,#fafffc,#d9f5e5);border:1px solid #b6f1d0;border-radius:28px;box-shadow:0 35px 100px #0007;transform:rotateY(-8deg) rotateX(2deg) scale(.88);will-change:transform}
+    .film-device img{display:block;width:100%;height:auto;max-height:66vh;object-fit:contain;object-position:center;border-radius:17px;transition:opacity .25s ease}
+    .film-progress{position:absolute;z-index:3;left:0;right:0;bottom:0;height:4px;background:#ffffff20}
+    .film-progress span{display:block;width:0;height:100%;background:#45e69a;box-shadow:0 0 16px #45e69a}
+    .film-hint{position:absolute;bottom:24px;right:28px;color:#b7d8c8;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+    .reveal{opacity:0;transform:translateY(35px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.is-visible{opacity:1;transform:translateY(0)}
+    @media(max-width:760px){.film{height:270vh}.film-stage{min-height:650px}.film-inner{grid-template-columns:1fr;gap:12px;align-content:center}.film-copy{min-height:230px}.film-copy h2{font-size:clamp(2.4rem,11vw,4rem);margin:12px 0}.film-copy p{font-size:.96rem;margin:0}.film-visual{min-height:300px}.film-device{width:min(100%,470px);padding:9px;border-radius:20px;transform:scale(.9)}.film-device img{max-height:40vh}.film-hint{bottom:16px;right:16px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.film-device{transform:none!important}}
+
   </style>
 </head>
 <body>
@@ -39,6 +61,26 @@
     </div>
     <div class="heroart"><img src="public/assets/aistudio/home%20screen%20dashboard.png" alt="Coinwise app dashboard preview"></div>
   </div>
+
+  <section class="film" id="film" aria-label="Coinwise product story controlled by scrolling">
+    <div class="film-stage">
+      <div class="film-bg"></div>
+      <div class="film-inner">
+        <div class="film-copy" aria-live="polite">
+          <span class="film-kicker">THE COINWISE EXPERIENCE</span>
+          <h2 id="film-title">See your money clearly.</h2>
+          <p id="film-text">A calm, simple view of your everyday finances. Keep moving down to explore the experience.</p>
+          <span class="film-count" id="film-count">01 / 04 — YOUR OVERVIEW</span>
+        </div>
+        <div class="film-visual">
+          <div class="film-device" id="film-device"><img id="film-image" src="public/assets/aistudio/home%20screen%20dashboard.png" alt="Coinwise dashboard screen"></div>
+        </div>
+      </div>
+      <div class="film-hint">↓ Scroll to play</div>
+      <div class="film-progress"><span id="film-progress"></span></div>
+    </div>
+  </section>
+
   <section id="features">
     <div class="wrap">
       <div class="sectionhead"><h2>Everything in one clear view.</h2><p>Tools to help you understand where your money goes and make a plan for what comes next.</p></div>
@@ -74,5 +116,58 @@
   </section>
 </main>
 <footer class="wrap footer"><span>© 2026 IRTIZAH07 · Coinwise™</span><span><a href="https://github.com/irtizah07/Coinwise">GitHub</a><a href="https://github.com/irtizah07/Coinwise/releases">Releases</a></span></footer>
+
+<script>
+(() => {
+  const film = document.querySelector('#film');
+  if (!film) return;
+  const title = document.querySelector('#film-title');
+  const text = document.querySelector('#film-text');
+  const count = document.querySelector('#film-count');
+  const image = document.querySelector('#film-image');
+  const device = document.querySelector('#film-device');
+  const progressBar = document.querySelector('#film-progress');
+  const scenes = [
+    {title:'See your money clearly.',text:'A calm, simple view of your everyday finances. Understand what is happening at a glance.',label:'YOUR OVERVIEW',src:'public/assets/aistudio/home%20screen%20dashboard.png',alt:'Coinwise home dashboard'},
+    {title:'Make every rupee count.',text:'Follow your spending categories and notice where your money goes, without the clutter.',label:'SPENDING INSIGHTS',src:'public/assets/aistudio/spend%20category.png',alt:'Coinwise spending categories'},
+    {title:'Plan ahead with confidence.',text:'Set budgets, keep track of your goals and make a plan that feels achievable.',label:'BUDGETS & BACKUPS',src:'public/assets/aistudio/budget%20%20backup.png',alt:'Coinwise budget and backup screen'},
+    {title:'Turn numbers into insight.',text:'Explore your activity through clear charts and useful financial summaries.',label:'ANALYTICS',src:'public/assets/aistudio/analytics.png',alt:'Coinwise analytics screen'}
+  ];
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let active = -1, ticking = false;
+  function render() {
+    const rect = film.getBoundingClientRect();
+    const travel = film.offsetHeight - window.innerHeight;
+    const p = Math.max(0, Math.min(1, -rect.top / travel));
+    const idx = Math.min(scenes.length - 1, Math.floor(p * scenes.length));
+    progressBar.style.width = (p * 100) + '%';
+    if (idx !== active) {
+      active = idx;
+      const s = scenes[idx];
+      title.textContent = s.title;
+      text.textContent = s.text;
+      count.textContent = String(idx + 1).padStart(2,'0') + ' / 04 — ' + s.label;
+      image.style.opacity = '0';
+      window.setTimeout(() => { image.src = s.src; image.alt = s.alt; image.onload = () => image.style.opacity = '1'; }, 130);
+    }
+    if (!reduced) {
+      const local = (p * scenes.length) - idx;
+      const scale = .88 + Math.min(local,1) * .08;
+      const rotate = -8 + Math.min(local,1) * 8;
+      device.style.transform = 'rotateY(' + rotate + 'deg) rotateX(2deg) scale(' + scale + ') translateY(' + ((1-local)*12) + 'px)';
+    }
+    ticking = false;
+  }
+  function onScroll(){ if(!ticking){window.requestAnimationFrame(render);ticking=true;} }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  render();
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if(entry.isIntersecting) entry.target.classList.add('is-visible');
+  }), {threshold:.12});
+  document.querySelectorAll('.card,.shot,.sectionhead,.privacy').forEach(el => {el.classList.add('reveal');observer.observe(el);});
+})();
+</script>
+
 </body>
 </html>
