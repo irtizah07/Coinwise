@@ -8,13 +8,81 @@
 <div align="center">
 
   <!-- HERO BANNER -->
+  <div align="center">
+
   <img
-    src="https://raw.githubusercontent.com/irtizah07/Coinwise/main/public/assets/aistudio/Coinwise%20Finance%20Growth%20Banner.png"
+    src="public/assets/aistudio/Coinwise%20Finance%20Growth%20Banner.png"
     width="100%"
-    alt="Coinwise Banner"
+    alt="Coinwise — Personal Finance Companion"
   />
 
+</div>
+<a id="preview"></a>
+
+## ◈ Application Showcase
+
+<div align="center">
+
+  <h3>Experience Coinwise</h3>
+
+  <p>
+    A closer look at your personal finance companion.
+    <br/>
+    Designed for clarity. Built for everyday money management.
+  </p>
+
   <br/>
+
+  <table>
+    <tr>
+      <td align="center" width="50%">
+        <img src="public/assets/aistudio/home screen dashboard.png"
+             width="100%"
+             alt="Coinwise Home Dashboard"/>
+        <br/>
+        <b>01 · Home Dashboard</b>
+        <br/>
+        <sub>Your finances at a glance.</sub>
+      </td>
+      <td align="center" width="50%">
+        <img src="public/assets/aistudio/analytics.png"
+             width="100%"
+             alt="Coinwise Analytics and Charts"/>
+        <br/>
+        <b>02 · Analytics & Statistics</b>
+        <br/>
+        <sub>Understand your financial activity.</sub>
+      </td>
+    </tr>
+    <tr>
+      <td align="center" width="50%">
+        <img src="public/assets/aistudio/budget  backup.png"
+             width="100%"
+             alt="Coinwise Budgets and Backup"/>
+        <br/>
+        <b>03 · Budgets & Backup</b>
+        <br/>
+        <sub>Organise and protect your records.</sub>
+      </td>
+      <td align="center" width="50%">
+        <img src="public/assets/aistudio/spend category.png"
+             width="100%"
+             alt="Coinwise Spending Categories"/>
+        <br/>
+        <b>04 · Spending Insights</b>
+        <br/>
+        <sub>Explore your spending distribution.</sub>
+      </td>
+    </tr>
+  </table>
+
+  <br/>
+
+  <h3>◈ One App. Better Financial Habits.</h3>
+
+  <sub>Coinwise™ · Track. Plan. Achieve.</sub>
+
+</div>
 
   <!-- APP LOGO -->
   <img
