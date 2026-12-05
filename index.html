@@ -30,10 +30,10 @@
     .film-copy p{font-size:1.08rem;color:#c0dfd0;max-width:420px}
     .film-count{color:#83d9ad;font-size:.82rem;letter-spacing:.14em;margin-top:25px;display:block}
     .logo-track{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
-    .logo-orbit{position:absolute;width:min(66vw,650px);aspect-ratio:1;border:1px solid #9bf4c633;border-radius:50%;box-shadow:0 0 0 45px #9bf4c609,0 0 0 90px #9bf4c605}
+    .logo-orbit{position:absolute;left:68%;top:50%;transform:translate(-50%,-50%);width:min(66vw,650px);aspect-ratio:1;border:1px solid #9bf4c633;border-radius:50%;box-shadow:0 0 0 45px #9bf4c609,0 0 0 90px #9bf4c605}
     .logo-orbit:before,.logo-orbit:after{content:"";position:absolute;border:1px dashed #9bf4c633;border-radius:50%;inset:12%}
     .logo-orbit:after{inset:25%}
-    .film-logo{position:absolute;width:clamp(180px,30vw,340px);aspect-ratio:1;left:50%;top:50%;margin:-.5em 0 0 -.5em;transform:translate3d(var(--logo-x,0px),var(--logo-y,0px),0) rotate(var(--logo-r,0deg)) scale(var(--logo-s,1));filter:drop-shadow(0 32px 45px #0008);will-change:transform}
+    .film-logo{position:absolute;width:clamp(180px,30vw,340px);aspect-ratio:1;left:68%;top:50%;margin:-50% 0 0 -50%;transform:translate3d(var(--logo-x,0px),var(--logo-y,0px),0) rotate(var(--logo-r,0deg)) scale(var(--logo-s,1));filter:drop-shadow(0 32px 45px #0008);will-change:transform}
     .film-logo img{width:100%;height:100%;display:block}
     .film-preview{position:absolute;right:2%;bottom:12%;width:min(310px,28vw);padding:9px;border-radius:20px;background:#f4fff9;border:1px solid #b9f1d2;box-shadow:0 25px 75px #0007;transform:rotate(5deg) translateY(25px);opacity:0;transition:opacity .45s ease,transform .6s ease}
     .film-preview.is-on{opacity:1;transform:rotate(3deg) translateY(0)}
@@ -43,7 +43,7 @@
     .film-progress{position:absolute;z-index:3;left:0;right:0;bottom:0;height:4px;background:#ffffff20}
     .film-progress span{display:block;width:0;height:100%;background:#45e69a;box-shadow:0 0 16px #45e69a}
     .reveal{opacity:0;transform:translateY(35px);transition:opacity .7s ease,transform .7s ease}.reveal.is-visible{opacity:1;transform:translateY(0)}
-    @media(max-width:760px){.film{height:300vh}.film-stage{min-height:650px}.film-inner{width:calc(100% - 32px)}.film-copy{top:12%;left:0;width:100%;transform:none;text-align:center}.film-copy h2{font-size:clamp(2.35rem,10vw,3.7rem);margin:10px 0}.film-copy p{font-size:.92rem;margin:0 auto;max-width:520px}.film-count{margin-top:12px}.logo-orbit{width:min(88vw,470px);top:62%}.film-logo{width:clamp(160px,48vw,250px);top:64%}.film-preview{width:min(180px,42vw);right:0;bottom:8%;padding:6px;border-radius:13px}.film-preview img{max-height:125px}.film-preview-label{font-size:.68rem}.film-hint{bottom:15px;right:12px;font-size:.65rem}}
+    @media(max-width:760px){.film{height:300vh}.film-stage{min-height:650px}.film-inner{width:calc(100% - 32px)}.film-copy{top:12%;left:0;width:100%;transform:none;text-align:center}.film-copy h2{font-size:clamp(2.35rem,10vw,3.7rem);margin:10px 0}.film-copy p{font-size:.92rem;margin:0 auto;max-width:520px}.film-count{margin-top:12px}.logo-orbit{left:50%;top:62%;width:min(88vw,470px)}.film-logo{left:50%;top:64%;width:clamp(160px,48vw,250px)}.film-preview{width:min(180px,42vw);right:0;bottom:8%;padding:6px;border-radius:13px}.film-preview img{max-height:125px}.film-preview-label{font-size:.68rem}.film-hint{bottom:15px;right:12px;font-size:.65rem}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.film-logo{transform:none!important}.film-preview{transition:none}}
   </style>
 </head>
@@ -165,7 +165,7 @@
     }
     if (!reduced) {
       const direction = idx % 2 === 0 ? 1 : -1;
-      const x = (local - .5) * window.innerWidth * .48 * direction;
+      const x = (local - .5) * window.innerWidth * .18 * direction;
       const y = Math.sin(local * Math.PI) * -34 + (idx - 1.5) * 8;
       const rotation = direction * (local * 20 - 10) + (idx * 13);
       const scale = .82 + Math.sin(local * Math.PI) * .16;
