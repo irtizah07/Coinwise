@@ -13,7 +13,9 @@
     :root{color-scheme:dark;--charcoal:#121212;--panel:#1b1b1a;--panel2:#20201e;--ivory:#F4F1EA;--muted:#a7a198;--gold:#C5A880;--line:#39352f;--gold-soft:#8e795b}
     *{box-sizing:border-box}
     html{scroll-behavior:smooth;scroll-padding-top:90px}
-    body{margin:0;background:var(--charcoal);color:var(--ivory);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+    body{margin:0;background:var(--charcoal);color:var(--ivory);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;position:relative;isolation:isolate}
+    body:before{content:"🏦";position:fixed;z-index:-1;right:-45px;top:22%;font-size:clamp(180px,34vw,430px);line-height:1;opacity:.035;filter:grayscale(1);pointer-events:none;user-select:none}
+    body:after{content:"₹   $   €";position:fixed;z-index:-1;left:3%;bottom:7%;font-size:clamp(30px,6vw,76px);font-weight:800;letter-spacing:.35em;color:var(--gold);opacity:.025;pointer-events:none;user-select:none}
     a{color:inherit}
     .wrap{width:min(1080px,calc(100% - 44px));margin:auto}
     .nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
@@ -53,17 +55,16 @@
     .section-label{color:var(--gold);font-size:.7rem;font-weight:750;letter-spacing:.18em;text-transform:uppercase}
     h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:550;letter-spacing:-.055em;line-height:1.08;margin:12px 0}
     .section-head p{color:var(--muted);max-width:550px;margin:10px 0 0}
-    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
-    .feature{min-height:180px;padding:25px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;transition:background .25s}
-    .feature:hover{background:#ffffff06}
-    .feature-mark{color:var(--gold);font-size:1.1rem}
-    .feature h3{font-size:1rem;font-weight:650;margin:18px 0 6px}
-    .feature p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.7}
-    .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-    .shot{margin:0;padding:10px;background:#1a1917;border:1px solid var(--line);border-radius:14px}
-    .shot img{display:block;width:100%;height:auto;border-radius:8px;background:#242321}
-    .shot figcaption{padding:12px 5px 5px;display:flex;justify-content:space-between;gap:12px;color:var(--ivory);font-size:.84rem}
-    .shot figcaption span:last-child{color:var(--gold);font-size:.74rem}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .feature{position:relative;min-height:220px;padding:23px;border:1px solid #c5a88066;border-radius:17px;overflow:hidden;background:linear-gradient(145deg,#292720 0%,#1c1b18 62%,#252016 100%);box-shadow:0 15px 40px #0003;transition:transform .28s,border-color .28s,box-shadow .28s}
+    .feature:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 22px 50px #0006}
+    .feature:before{content:"";position:absolute;width:160px;height:160px;border:1px solid #c5a88022;border-radius:50%;right:-60px;top:-85px;box-shadow:0 0 0 20px #c5a88008,0 0 0 42px #c5a88005}
+    .feature-top,.feature h3,.feature p,.feature-chip{position:relative;z-index:1}
+    .feature-top{display:flex;align-items:center;justify-content:space-between;color:var(--gold);font-size:.68rem;font-weight:750;letter-spacing:.16em;text-transform:uppercase}
+    .feature-mark{width:36px;height:27px;border:1px solid #c5a880aa;border-radius:6px;background:linear-gradient(135deg,#c5a88044,#c5a88008);display:grid;place-items:center;font-size:.9rem}
+    .feature h3{font-size:1.12rem;font-weight:650;margin:35px 0 6px}
+    .feature p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.7;max-width:270px}
+    .feature-chip{position:absolute;right:22px;bottom:20px;color:#c5a88066;font-size:.68rem;letter-spacing:.15em}
     .privacy-panel{display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center;padding:34px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
     .privacy-panel p{margin:8px 0 0;color:var(--muted);max-width:650px;font-size:.92rem}
     .privacy-mark{width:48px;height:48px;border:1px solid #c5a88080;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:1.2rem}
@@ -88,7 +89,7 @@
     @media(max-width:520px){
       .nav{height:70px}.navlinks{gap:15px;font-size:.76rem}.navlinks a:nth-child(2){display:none}
       .hero{padding:55px 0 65px}h1{font-size:clamp(3.2rem,16vw,4.5rem)}
-      section{padding:58px 0}.feature-grid,.gallery{grid-template-columns:1fr}
+      section{padding:58px 0}.feature-grid{grid-template-columns:1fr}
       .feature{min-height:145px;padding:20px}.bank-card{padding:22px;min-height:260px;border-radius:18px}
       .card-value{font-size:1.35rem}.privacy-panel{padding:25px}.download-card{padding:24px}
       .footer{display:block}.footer nav{margin-top:12px}.footer a{margin:0 18px 0 0}
@@ -99,7 +100,7 @@
 <body>
 <header class="wrap nav">
   <a class="brand" href="#" aria-label="Coinwise home"><img src="favicon.svg" alt=""><span>COINWISE</span></a>
-  <nav class="navlinks" aria-label="Main navigation"><a href="#features">Features</a><a href="#screenshots">App preview</a><a href="#privacy">Privacy</a></nav>
+  <nav class="navlinks" aria-label="Main navigation"><a href="#features">Features</a><a href="#privacy">Privacy</a></nav>
 </header>
 <main>
   <section class="wrap hero">
@@ -131,24 +132,12 @@
     <div class="wrap">
       <div class="section-head"><div class="section-label">What it does</div><h2>Everything you need.<br>Nothing you don't.</h2><p>Simple tools for keeping your money organised and understanding your spending.</p></div>
       <div class="feature-grid">
-        <article class="feature"><span class="feature-mark">↗</span><h3>Transactions</h3><p>Record income and expenses in one clear timeline.</p></article>
-        <article class="feature"><span class="feature-mark">▤</span><h3>Budgets</h3><p>Set spending limits and stay aware of your categories.</p></article>
-        <article class="feature"><span class="feature-mark">◷</span><h3>Analytics</h3><p>Understand patterns with simple charts and summaries.</p></article>
-        <article class="feature"><span class="feature-mark">◇</span><h3>Savings goals</h3><p>Keep your targets visible and follow your progress.</p></article>
-        <article class="feature"><span class="feature-mark">▣</span><h3>Backups</h3><p>Create encrypted backups and export your records.</p></article>
-        <article class="feature"><span class="feature-mark">⌂</span><h3>On-device data</h3><p>Core financial records stay stored on your device.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section id="screenshots">
-    <div class="wrap">
-      <div class="section-head"><div class="section-label">A look inside</div><h2>Designed to stay clear.</h2><p>A few views from the Coinwise app.</p></div>
-      <div class="gallery">
-        <figure class="shot"><img src="public/assets/aistudio/home%20screen%20dashboard.png" alt="Coinwise home dashboard"><figcaption><span>Home dashboard</span><span>01</span></figcaption></figure>
-        <figure class="shot"><img src="public/assets/aistudio/analytics.png" alt="Coinwise analytics screen"><figcaption><span>Analytics</span><span>02</span></figcaption></figure>
-        <figure class="shot"><img src="public/assets/aistudio/budget%20%20backup.png" alt="Coinwise budgets and backup screen"><figcaption><span>Budgets & backups</span><span>03</span></figcaption></figure>
-        <figure class="shot"><img src="public/assets/aistudio/spend%20category.png" alt="Coinwise spending categories"><figcaption><span>Spending categories</span><span>04</span></figcaption></figure>
+        <article class="feature"><div class="feature-top"><span>01 · DAILY MONEY</span><span class="feature-mark">↗</span></div><h3>Transactions</h3><p>Record income and expenses in one clear timeline.</p><span class="feature-chip">COINWISE · ACCOUNT</span></article>
+        <article class="feature"><div class="feature-top"><span>02 · CONTROL</span><span class="feature-mark">▤</span></div><h3>Budgets</h3><p>Set spending limits and stay aware of your categories.</p><span class="feature-chip">COINWISE · LIMITS</span></article>
+        <article class="feature"><div class="feature-top"><span>03 · OVERVIEW</span><span class="feature-mark">◷</span></div><h3>Analytics</h3><p>Understand patterns with simple charts and summaries.</p><span class="feature-chip">COINWISE · INSIGHTS</span></article>
+        <article class="feature"><div class="feature-top"><span>04 · YOUR FUTURE</span><span class="feature-mark">◇</span></div><h3>Savings goals</h3><p>Keep your targets visible and follow your progress.</p><span class="feature-chip">COINWISE · GOALS</span></article>
+        <article class="feature"><div class="feature-top"><span>05 · SAFETY</span><span class="feature-mark">▣</span></div><h3>Backups</h3><p>Create encrypted backups and export your records.</p><span class="feature-chip">COINWISE · BACKUP</span></article>
+        <article class="feature"><div class="feature-top"><span>06 · PRIVACY</span><span class="feature-mark">⌂</span></div><h3>On-device data</h3><p>Core financial records stay stored on your device.</p><span class="feature-chip">COINWISE · PRIVATE</span></article>
       </div>
     </div>
   </section>
