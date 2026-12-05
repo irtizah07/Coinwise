@@ -1,0 +1,6 @@
+{
+  "name": "Coinwise",
+  "description": "Offline-first personal finance & expense tracker with local Room storage, PIN & biometric lock, encrypted backups, interactive analytics, budgets, and savings goals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
