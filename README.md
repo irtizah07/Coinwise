@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/irtizah07/Coinwise/releases/tag/v1.0.0">
+  <a href="sha256:52a9061f391b02aaad32acb6f5e941bf6145a9049f7a3f8b9e5173df22485e16">
     <img src="https://img.shields.io/badge/⬇_DOWNLOAD-COINWISE-087F5B?style=for-the-badge&logo=android&logoColor=white" alt="Download Coinwise APK"/>
   </a>
   <a href="https://github.com/irtizah07/Coinwise">
