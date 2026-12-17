@@ -452,7 +452,7 @@ Building useful digital experiences through code, creativity and curiosity.
 
 ## ◈ Feedback & Contributions
 
-Found a bug? Have an idea?
+Found a bug? or Have an idea?
 
 Your feedback can help improve Coinwise.
 
