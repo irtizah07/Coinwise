@@ -454,7 +454,7 @@ Building useful digital experiences through code, creativity and curiosity.
 
 Found a bug? Have an idea?
 
-Your feedback can help improve Coinwise.
+Your feedback can help improve our app
 
 <div align="center">
 
